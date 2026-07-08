@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="title desc">
+  <title id="title">Graphite smartphone</title>
+  <desc id="desc">A graphite flagship smartphone product illustration.</desc>
+  <rect width="360" height="360" rx="40" fill="#fffbeb"/>
+  <rect x="104" y="26" width="152" height="308" rx="34" fill="#111827"/>
+  <rect x="116" y="42" width="128" height="276" rx="25" fill="#1f2937"/>
+  <rect x="132" y="67" width="96" height="172" rx="18" fill="#f8fafc"/>
+  <rect x="144" y="254" width="72" height="22" rx="11" fill="#f59e0b"/>
+  <circle cx="161" cy="58" r="3" fill="#e5e7eb"/>
+  <rect x="170" y="56" width="30" height="4" rx="2" fill="#e5e7eb"/>
+</svg>

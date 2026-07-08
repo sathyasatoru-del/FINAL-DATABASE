@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="title desc">
+  <title id="title">Foldable smartphone</title>
+  <desc id="desc">A titanium foldable smartphone product illustration.</desc>
+  <rect width="360" height="360" rx="40" fill="#f1f5f9"/>
+  <path d="M80 58c0-16 13-29 29-29h142c16 0 29 13 29 29v244c0 16-13 29-29 29H109c-16 0-29-13-29-29V58Z" fill="#334155"/>
+  <path d="M93 63c0-12 10-22 22-22h58v278h-58c-12 0-22-10-22-22V63Z" fill="#cbd5e1"/>
+  <path d="M187 41h58c12 0 22 10 22 22v234c0 12-10 22-22 22h-58V41Z" fill="#94a3b8"/>
+  <rect x="174" y="43" width="12" height="274" fill="#475569"/>
+  <circle cx="236" cy="72" r="8" fill="#0f172a"/>
+  <circle cx="236" cy="96" r="8" fill="#0f172a"/>
+</svg>

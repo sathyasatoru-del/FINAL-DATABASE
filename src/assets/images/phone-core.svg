@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="title desc">
+  <title id="title">Green smartphone</title>
+  <desc id="desc">A mint green smartphone product illustration.</desc>
+  <rect width="360" height="360" rx="40" fill="#dcfce7"/>
+  <rect x="112" y="34" width="136" height="292" rx="30" fill="#064e3b"/>
+  <rect x="123" y="49" width="114" height="260" rx="23" fill="#34d399"/>
+  <rect x="138" y="72" width="84" height="44" rx="12" fill="#ecfdf5"/>
+  <rect x="138" y="132" width="84" height="132" rx="16" fill="#ecfdf5"/>
+  <circle cx="180" cy="292" r="9" fill="#022c22"/>
+</svg>
