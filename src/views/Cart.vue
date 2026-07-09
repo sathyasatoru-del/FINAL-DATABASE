@@ -46,7 +46,7 @@ const cartStore = useCartStore()
           </div>
         </div>
         <RouterLink to="/checkout" class="mt-5 flex w-full justify-center rounded-lg bg-[#123e72] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1d5a99]">
-          Checkout
+          <span class="text-white">Proceed to checkout</span>
         </RouterLink>
       </aside>
     </div>
@@ -55,7 +55,7 @@ const cartStore = useCartStore()
       <h2 class="text-xl font-bold">Your cart is empty</h2>
       <p class="mt-2 text-slate-500 dark:text-slate-400">Add a phone to start an order.</p>
       <RouterLink to="/products" class="mt-5 inline-flex rounded-lg bg-[#123e72] px-4 py-2.5 text-sm font-semibold text-white">
-        Shop phones
+        <span class="text-white">Shop phones</span>
       </RouterLink>
     </div>
   </section>

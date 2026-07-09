@@ -10,7 +10,7 @@ defineProps({
 <template>
   <RouterLink
     :to="{ name: 'products', query: { category: category.slug } }"
-    class="group rounded-lg border border-slate-200 bg-white p-5 transition hover:border-[#7dd3fc] hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#1d5a99]"
+    class="group rounded-lg border border-slate-200 bg-white p-5 transition hover:border-[#123e72] hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#1d5a99]"
   >
     <div class="flex items-center justify-between gap-4">
       <div>
