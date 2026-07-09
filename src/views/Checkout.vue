@@ -108,7 +108,7 @@ function submitOrder() {
       <h1 class="text-2xl font-bold">Nothing to checkout</h1>
       <p class="mt-2 text-slate-500">Your cart is empty.</p>
       <RouterLink to="/products" class="mt-5 inline-flex rounded-lg bg-[#123e72] px-4 py-2.5 text-sm font-semibold text-white">
-        Browse products
+        <span class="text-white">Browse products</span>
       </RouterLink>
     </div>
   </section>
