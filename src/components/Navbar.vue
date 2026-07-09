@@ -102,6 +102,23 @@ function mobileLinkClass(isActive) {
 
         <RouterLink
           to="/cart"
+          class="relative flex items-center md:hidden lg:hidden justify-center gap-2 rounded-lg bg-[#16477d] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#1d5a99]"
+          @click="isMenuOpen = false"
+        >
+          <i class="fa-solid fa-cart-shopping"></i>
+
+          <span>Cart</span>
+
+          <span
+            v-if="cartStore.totalItems"
+            class="absolute -right-2 -top-2 grid h-6 min-w-6 place-items-center rounded-full border border-white bg-sky-400 px-1 text-xs font-black text-[#061a33]"
+          >
+            {{ cartStore.totalItems }}
+          </span>
+        </RouterLink>
+
+        <RouterLink
+          to="/cart"
           class="relative hidden sm:inline-flex items-center gap-2 rounded-lg bg-[#16477d] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#1d5a99]"
           @click="isMenuOpen = false"
         >
