@@ -226,6 +226,7 @@ function mobileLinkClass(isActive) {
             class="rounded-lg border border-white/15 px-4 py-3 text-center text-sm font-semibold text-white/80 transition hover:bg-white/15 hover:text-white"
             @click="isMenuOpen = false"
           >
+            <i class="fa-solid fa-circle-user"></i>
             Login
           </RouterLink>
 
@@ -238,6 +239,7 @@ function mobileLinkClass(isActive) {
               isMenuOpen = false;
             "
           >
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
             Logout
           </button>
         </div>
