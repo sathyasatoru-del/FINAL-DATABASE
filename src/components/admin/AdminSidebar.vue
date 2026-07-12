@@ -1,5 +1,5 @@
 <script setup>
-import { RouterLink } from 'vue-router';
+import { RouterLink } from 'vue-router'
 
 const menus = [
   {
@@ -21,8 +21,6 @@ const menus = [
     name: 'Orders',
     icon: 'fa-solid fa-cart-shopping',
     to: '/admin/orders',
-
-    badgeColor: 'blue',
   },
   {
     name: 'Users',
@@ -33,7 +31,6 @@ const menus = [
     name: 'Inventory',
     icon: 'fa-regular fa-clipboard',
     to: '/admin/inventory',
-    badgeColor: 'orange',
   },
   {
     name: 'Banner Manager',
@@ -45,39 +42,44 @@ const menus = [
     icon: 'fa-solid fa-gear',
     to: '/admin/settings',
   },
-];
+]
 </script>
 
 <template>
   <aside
-    class="w-[280px] min-h-screen bg-white border-r border-gray-200 flex flex-col justify-between"
+    class="w-[280px] h-screen bg-white border-r border-gray-200 flex flex-col justify-between"
   >
     <!-- Logo -->
     <div>
-      <div class="px-6 py-7 border-b border-gray-200">
-        <div class="flex items-center gap-4">
+      <div class="px-5 py-3 border-b border-gray-200">
+        <div class="flex items-center gap-3">
           <div
-            class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-white shadow-md"
+            class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center"
           >
-            <i class="fa-solid fa-mobile-screen text-lg"></i>
+            <i class="fa-solid fa-mobile-screen text-white text-base"></i>
           </div>
 
           <div>
-            <h2 class="text-2xl font-bold text-gray-900">PhoneShop</h2>
-            <p class="text-sm text-gray-500">Admin Console</p>
+            <h2 class="text-2xl font-semibold text-gray-900 leading-none">
+              PhoneShop
+            </h2>
+
+            <p class="mt-1 text-xs text-gray-500">
+              Admin Console
+            </p>
           </div>
         </div>
       </div>
 
       <!-- Navigation -->
-      <div class="px-6 py-6">
+      <div class="px-4 py-5">
         <p
-          class="mb-5 text-xs font-bold uppercase tracking-widest text-gray-400"
+          class="px-2 mb-4 text-xs font-semibold uppercase tracking-widest text-gray-400"
         >
           Navigation
         </p>
 
-        <nav class="space-y-2">
+        <nav class="space-y-1">
           <RouterLink
             v-for="menu in menus"
             :key="menu.name"
@@ -87,33 +89,33 @@ const menus = [
           >
             <a
               @click="navigate"
-              class="group flex items-center justify-between rounded-2xl px-4 py-3 transition-all duration-200 cursor-pointer"
+              class="group flex items-center gap-3 rounded-xl px-4 py-2.5 transition-all duration-200 cursor-pointer"
               :class="
                 isExactActive
-                  ? 'bg-blue-500 text-whit shshadow-lg'
-                  : 'text-gray-600 hover:bg-blue-200 hover:text-blue-600'
+                  ? 'bg-blue-600 text-white shadow-md'
+                  : 'text-gray-600 hover:bg-gray-100'
               "
             >
-              <div class="flex items-center gap-4">
-                <i
-                  :class="[
-                    menu.icon,
-                    'w-5 text-center transition-colors',
-                    isExactActive
-                      ? 'text-white'
-                      : 'text-gray-500 group-hover:text-blue-600',
-                  ]"
-                ></i>
+              <i
+                :class="[
+                  menu.icon,
+                  'w-5 text-center text-[15px]',
+                  isExactActive
+                    ? 'text-white'
+                    : 'text-gray-500 group-hover:text-blue-600',
+                ]"
+              ></i>
 
-                <span
-        :class="[
-          'font-medium',
-          isExactActive ? 'text-white' : 'text-gray-600 group-hover:text-blue-600'
-        ]"
-      >
-        {{ menu.name }}
-      </span>
-              </div>
+              <span
+                class="text-[15px] font-medium"
+                :class="
+                  isExactActive
+                    ? 'text-white'
+                    : 'text-gray-600 group-hover:text-blue-600'
+                "
+              >
+                {{ menu.name }}
+              </span>
             </a>
           </RouterLink>
         </nav>
@@ -121,25 +123,33 @@ const menus = [
     </div>
 
     <!-- Bottom -->
-    <div class="border-t border-gray-200 p-6">
-      <div class="mb-5 flex items-center gap-3">
+    <div class="border-t border-gray-200 p-5">
+      <div class="flex items-center gap-3 mb-2">
         <div
-          class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-white"
+          class="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center text-white"
         >
-          <i class="fa-solid fa-circle-user text-lg"></i>
+          <i class="fa-solid fa-user text-sm"></i>
         </div>
 
         <div>
-          <p class="font-semibold text-gray-900">Admin</p>
-          <p class="text-sm text-gray-500">Administrator</p>
+          <p class="text-sm font-semibold text-gray-900">
+            Admin
+          </p>
+
+          <p class="text-xs text-gray-500">
+            Administrator
+          </p>
         </div>
       </div>
 
       <button
-        class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-gray-600 transition-all hover:bg-red-50 hover:text-red-600"
+        class="w-full flex items-center gap-3 rounded-lg px-3 py-1 text-gray-600 transition hover:bg-gray-100 hover:text-red-500"
       >
-        <i class="fa-solid fa-right-from-bracket"></i>
-        <span class="font-medium">Sign Out</span>
+        <i class="fa-solid fa-right-from-bracket text-sm"></i>
+
+        <span class="text-sm font-medium">
+          Sign Out
+        </span>
       </button>
     </div>
   </aside>
