@@ -1,19 +1,29 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import { useAuthStore } from '../stores/auth'
-import DefaultLayout from '../layouts/DefaultLayout.vue'
-import AuthLayout from '../layouts/AuthLayout.vue'
-import Home from '../views/Home.vue'
-import Products from '../views/Products.vue'
-import ProductDetail from '../views/ProductDetail.vue'
-import Cart from '../views/Cart.vue'
-import Checkout from '../views/Checkout.vue'
-import About from '../views/About.vue'
-import Contact from '../views/Contact.vue'
-import Login from '../views/Login.vue'
-import Register from '../views/Register.vue'
-import NotFound from '../views/NotFound.vue'
+import { createRouter, createWebHistory } from 'vue-router';
+import { useAuthStore } from '../stores/auth';
+import DefaultLayout from '../layouts/DefaultLayout.vue';
+import AuthLayout from '../layouts/AuthLayout.vue';
+import Home from '../views/Home.vue';
+import Products from '../views/Products.vue';
+import ProductDetail from '../views/ProductDetail.vue';
+import Cart from '../views/Cart.vue';
+import Checkout from '../views/Checkout.vue';
+import About from '../views/About.vue';
+import Contact from '../views/Contact.vue';
+import Login from '../views/Login.vue';
+import Register from '../views/Register.vue';
+import NotFound from '../views/NotFound.vue';
+import Dashboard from '../views/admin/Dashboard.vue';
+import AdminLayout from '../layouts/AdminLayout.vue';
+import CategoryList from '../views/admin/categories/CategoryList.vue';
+import ProductList from '../views/admin/products/ProductList.vue';
+import OrderList from '../views/admin/orders/OrderList.vue';
+import UserList from '../views/admin/users/UserList.vue';
+import StockManagement from '../views/admin/inventory/StockManagement.vue';
+import BannerManager from '../views/admin/banners/BannerManager.vue';
+import SiteSettings from '../views/admin/settings/SiteSettings.vue';
 
 const routes = [
+  
   {
     path: '/',
     component: DefaultLayout,
@@ -55,6 +65,56 @@ const routes = [
         name: 'contact',
         component: Contact,
       },
+      
+    ],
+  },
+
+  
+
+  {
+    path: '/admin',
+    component: AdminLayout,
+    children: [
+      {
+        path: '',
+        name: 'admin-dashboard',
+        component: Dashboard,
+      },
+      {
+        path: 'category',
+        name: 'admin-category',
+        component: CategoryList,
+      },
+      {
+        path: 'products',
+        name: 'admin-products',
+        component: ProductList,
+      },
+      {
+        path: 'orders',
+        name: 'admin-orders',
+        component: OrderList,
+      },
+      {
+        path: 'users',
+        name: 'users',
+        component: UserList,
+      },
+      {
+        path: 'inventory',
+        name: 'inventory',
+        component: StockManagement,
+      },
+      {
+        path: 'banner',
+        name: 'admin-banner',
+        component: BannerManager,
+      },
+      {
+        path: 'settings',
+        name: 'settings',
+        component: SiteSettings,
+      },
     ],
   },
   {
@@ -78,27 +138,27 @@ const routes = [
     name: 'not-found',
     component: NotFound,
   },
-]
+];
 
 const router = createRouter({
   history: createWebHistory(),
   routes,
   scrollBehavior() {
-    return { top: 0 }
+    return { top: 0 };
   },
-})
+});
 
 router.beforeEach((to) => {
-  const authStore = useAuthStore()
+  const authStore = useAuthStore();
 
   if (to.meta.requiresAuth && !authStore.isAuthenticated) {
     return {
       name: 'login',
       query: { redirect: to.fullPath },
-    }
+    };
   }
 
-  return true
-})
+  return true;
+});
 
-export default router
+export default router;
