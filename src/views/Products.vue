@@ -35,7 +35,7 @@ onMounted(() => {
         <button
           type="button"
           class="rounded-lg px-3 py-2 text-sm font-semibold transition"
-          :class="selectedCategory === 'all' ? 'bg-[#123e72] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200'"
+          :class="selectedCategory === 'all' ? 'bg-[#123e72] text-white' : 'bg-slate-100 text-slate-700  dark:bg-slate-800 dark:text-slate-200'"
           @click="productStore.setCategory('all')"
         >
           All
@@ -45,7 +45,7 @@ onMounted(() => {
           :key="category.slug"
           type="button"
           class="rounded-lg px-3 py-2 text-sm font-semibold transition"
-          :class="selectedCategory === category.slug ? 'bg-[#123e72] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200'"
+          :class="selectedCategory === category.slug ? 'bg-[#123e72] text-white' : 'bg-slate-100 text-slate-700  dark:bg-slate-800 dark:text-slate-200'"
           @click="productStore.setCategory(category.slug)"
         >
           {{ category.name }}
