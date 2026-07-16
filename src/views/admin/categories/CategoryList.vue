@@ -5,44 +5,32 @@ const categories = ref([
   {
     id: 1,
     name: 'Smartphones',
-    products: 124,
     status: true,
-    color: 'bg-blue-500',
   },
   {
     id: 2,
     name: 'Accessories',
-    products: 67,
     status: true,
-    color: 'bg-violet-500',
   },
   {
     id: 3,
     name: 'Tablets',
-    products: 23,
     status: true,
-    color: 'bg-teal-500',
   },
   {
     id: 4,
     name: 'Wearables',
-    products: 18,
     status: true,
-    color: 'bg-orange-500',
   },
   {
     id: 5,
     name: 'Cases & Covers',
-    products: 89,
     status: true,
-    color: 'bg-pink-500',
   },
   {
     id: 6,
     name: 'Chargers',
-    products: 34,
     status: false,
-    color: 'bg-slate-500',
   },
 ]);
 
@@ -126,7 +114,7 @@ const deleteCategory = (id) => {
             v-if="showEditForm"
             class="fixed inset-0 bg-black/20 flex items-center justify-center z-50"
           >
-            <div class="bg-white w-[450px] rounded-3xl p-6">
+            <div class="bg-white w-112.5 rounded-3xl p-6">
               <div class="flex justify-between items-center mb-6">
                 <h2 class="text-2xl font-bold">Edit Category</h2>
 
@@ -190,8 +178,7 @@ const deleteCategory = (id) => {
 
         <!-- Icon -->
         <div
-          :class="[item.color]"
-          class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-md"
+          class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-md bg-blue-600"
         >
           <i class="fa-solid fa-tag text-white text-2xl"></i>
         </div>
