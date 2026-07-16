@@ -21,6 +21,7 @@ import UserList from '../views/admin/users/UserList.vue';
 import StockManagement from '../views/admin/inventory/StockManagement.vue';
 import BannerManager from '../views/admin/banners/BannerManager.vue';
 import SiteSettings from '../views/admin/settings/SiteSettings.vue';
+import CategoryForm from '../views/admin/categories/CategoryForm.vue';
 
 const routes = [
   
@@ -114,6 +115,10 @@ const routes = [
         path: 'settings',
         name: 'settings',
         component: SiteSettings,
+      },
+      {
+        path:'categories-form',
+        component: CategoryForm,
       },
     ],
   },
