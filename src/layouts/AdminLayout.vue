@@ -1,14 +1,14 @@
 <script setup>
-import AdminSidebar from '../components/admin/AdminSidebar.vue';
+import AdminSidebar from '../components/admin/AdminSidebar.vue'
 </script>
 
 <template>
-  <div class="flex min-h-screen bg-gray-100">
+  <div class="bg-[#f5f7fb]">
     <!-- Sidebar -->
     <AdminSidebar />
 
-    <!-- Content -->
-    <main class="flex-1 overflow-auto">
+    <!-- Main Content -->
+    <main class="ml-[280px] h-screen overflow-y-auto p-6">
       <router-view />
     </main>
   </div>

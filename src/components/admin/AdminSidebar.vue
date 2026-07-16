@@ -47,95 +47,88 @@ const menus = [
 
 <template>
   <aside
-    class="w-[280px] h-screen bg-white border-r border-gray-200 flex flex-col justify-between"
+    class="fixed top-0 left-0 w-[280px] h-screen bg-white border-r border-gray-200 flex flex-col"
   >
     <!-- Logo -->
-    <div>
-      <div class="px-5 py-3 border-b border-gray-200">
-        <div class="flex items-center gap-3">
-          <div
-            class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center"
-          >
-            <i class="fa-solid fa-mobile-screen text-white text-base"></i>
-          </div>
-
-          <div>
-            <h2 class="text-2xl font-semibold text-gray-900 leading-none">
-              PhoneShop
-            </h2>
-
-            <p class="mt-1 text-xs text-gray-500">
-              Admin Console
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Navigation -->
-      <div class="px-4 py-5">
-        <p
-          class="px-2 mb-4 text-xs font-semibold uppercase tracking-widest text-gray-400"
-        >
-          Navigation
-        </p>
-
-        <nav class="space-y-1">
-          <RouterLink
-            v-for="menu in menus"
-            :key="menu.name"
-            :to="menu.to"
-            custom
-            v-slot="{ navigate, isExactActive }"
-          >
-            <a
-              @click="navigate"
-              class="group flex items-center gap-3 rounded-xl px-4 py-2.5 transition-all duration-200 cursor-pointer"
-              :class="
-                isExactActive
-                  ? 'bg-blue-600 text-white shadow-md'
-                  : 'text-gray-600 hover:bg-gray-100'
-              "
-            >
-              <i
-                :class="[
-                  menu.icon,
-                  'w-5 text-center text-[15px]',
-                  isExactActive
-                    ? 'text-white'
-                    : 'text-gray-500 group-hover:text-blue-600',
-                ]"
-              ></i>
-
-              <span
-                class="text-[15px] font-medium"
-                :class="
-                  isExactActive
-                    ? 'text-white'
-                    : 'text-gray-600 group-hover:text-blue-600'
-                "
-              >
-                {{ menu.name }}
-              </span>
-            </a>
-          </RouterLink>
-        </nav>
-      </div>
-    </div>
-
-    <!-- Bottom -->
-    <div class="border-t border-gray-200 p-5">
-      <div class="flex items-center gap-3 mb-2">
+    <div class="border-b border-gray-200 px-5 py-4">
+      <div class="flex items-center gap-3">
         <div
-          class="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center text-white"
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600"
         >
-          <i class="fa-solid fa-user text-sm"></i>
+          <i class="fa-solid fa-mobile-screen text-white"></i>
         </div>
 
         <div>
-          <p class="text-sm font-semibold text-gray-900">
+          <h2 class="text-xl font-bold text-gray-900">
+            PhoneShop
+          </h2>
+          <p class="text-xs text-gray-500">
+            Admin Console
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu -->
+    <div class="flex-1 overflow-y-auto px-4 py-5">
+      <p class="mb-4 px-2 text-xs font-semibold uppercase tracking-widest text-gray-400">
+        Navigation
+      </p>
+
+      <nav class="space-y-1">
+        <RouterLink
+          v-for="menu in menus"
+          :key="menu.name"
+          :to="menu.to"
+          custom
+          v-slot="{ navigate, isExactActive }"
+        >
+          <a
+            @click="navigate"
+            class="group flex cursor-pointer items-center gap-3 rounded-xl px-4 py-3 transition-all"
+            :class="
+              isExactActive
+                ? 'bg-blue-600 text-white'
+                : 'text-gray-600 hover:bg-gray-100'
+            "
+          >
+            <i
+              :class="[
+                menu.icon,
+                'w-5 text-center',
+                isExactActive
+                  ? 'text-white'
+                  : 'text-gray-500 group-hover:text-blue-600',
+              ]"
+            ></i>
+
+            <span
+              :class="
+                isExactActive
+                  ? 'text-white'
+                  : 'group-hover:text-blue-600'
+              "
+            >
+              {{ menu.name }}
+            </span>
+          </a>
+        </RouterLink>
+      </nav>
+    </div>
+
+    <!-- Footer -->
+    <div class="border-t border-gray-200 p-5">
+      <div class="mb-3 flex items-center gap-3">
+        <div
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-white"
+        >
+          <i class="fa-solid fa-user"></i>
+        </div>
+
+        <div>
+          <p class="font-semibold">
             Admin
           </p>
-
           <p class="text-xs text-gray-500">
             Administrator
           </p>
@@ -143,13 +136,10 @@ const menus = [
       </div>
 
       <button
-        class="w-full flex items-center gap-3 rounded-lg px-3 py-1 text-gray-600 transition hover:bg-gray-100 hover:text-red-500"
+        class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-gray-600 transition hover:bg-gray-100 hover:text-red-500"
       >
-        <i class="fa-solid fa-right-from-bracket text-sm"></i>
-
-        <span class="text-sm font-medium">
-          Sign Out
-        </span>
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Sign Out</span>
       </button>
     </div>
   </aside>

@@ -22,6 +22,7 @@ import StockManagement from '../views/admin/inventory/StockManagement.vue';
 import BannerManager from '../views/admin/banners/BannerManager.vue';
 import SiteSettings from '../views/admin/settings/SiteSettings.vue';
 import CategoryForm from '../views/admin/categories/CategoryForm.vue';
+import ProductForm from '../views/admin/products/ProductForm.vue';
 
 const routes = [
   
@@ -119,6 +120,10 @@ const routes = [
       {
         path:'categories-form',
         component: CategoryForm,
+      },
+      {
+        path:'products-form',
+        component: ProductForm,
       },
     ],
   },

@@ -81,14 +81,12 @@ const deleteCategory = (id) => {
       </div>
 
       <RouterLink
-        to="/admin/categories-form"
-        class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full font-semibold flex items-center gap-2 shadow-lg duration-300"
-      >
-        <div class="text-white">
-          <i class="fa-solid fa-plus"></i>
-          Add Category
-        </div>
-      </RouterLink>
+          to="/admin/categories-form"
+          class="inline-flex items-center px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
+        >
+          <i class="fa-solid fa-plus mr-2 text-white"></i>
+          <span class="text-white">Add Category</span>
+        </RouterLink>
     </div>
 
     <!-- Grid -->
@@ -180,7 +178,7 @@ const deleteCategory = (id) => {
         <div
           class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-md bg-blue-600"
         >
-          <i class="fa-solid fa-tag text-white text-2xl"></i>
+          <i class="fa-solid fa-layer-group text-white text-2xl"></i>
         </div>
 
         <!-- Name -->
