@@ -1,5 +1,14 @@
 <script setup>
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
+import { useAuthStore } from '../../stores/auth'
+
+const router = useRouter()
+const auth = useAuthStore()
+
+async function handleLogout() {
+  await auth.logout()
+  router.push('/login')
+}
 
 const menus = [
   {
@@ -127,15 +136,16 @@ const menus = [
 
         <div>
           <p class="font-semibold">
-            Admin
+            {{ auth.user?.name || 'Admin' }}
           </p>
           <p class="text-xs text-gray-500">
-            Administrator
+            {{ auth.user?.email || 'Administrator' }}
           </p>
         </div>
       </div>
 
       <button
+        @click="handleLogout"
         class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-gray-600 transition hover:bg-gray-100 hover:text-red-500"
       >
         <i class="fa-solid fa-right-from-bracket"></i>

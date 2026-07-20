@@ -10,14 +10,23 @@ defineProps({
 })
 
 const cartStore = useCartStore()
+
+// Same convention used across ProductCard/ProductDetail/admin product pages —
+// cart items store the raw storage path (e.g. "products/abc.png"), which
+// needs the API's origin + /storage/ prefix to resolve to an actual URL.
+function imageUrl(item) {
+  if (!item?.image) return 'https://placehold.co/100x100?text=No+Image'
+  const apiBase = import.meta.env.VITE_API_BASE_URL || ''
+  const origin = apiBase.replace(/\/api\/?$/, '')
+  return `${origin}/storage/${item.image}`
+}
 </script>
 
 <template>
   <article class="grid gap-4 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:grid-cols-[96px_1fr_auto] sm:items-center">
-    <img :src="item.image" :alt="item.name" class="h-24 w-24 rounded-lg bg-slate-100 object-contain p-3 dark:bg-slate-800" />
+    <img :src="imageUrl(item)" :alt="item.name" class="h-24 w-24 rounded-lg bg-slate-100 object-contain p-3 dark:bg-slate-800" />
 
     <div class="space-y-1">
-      <p class="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">{{ item.brand }}</p>
       <h3 class="text-lg font-bold">{{ item.name }}</h3>
       <p class="text-sm text-slate-500 dark:text-slate-400">{{ formatPrice(item.price) }} each</p>
     </div>

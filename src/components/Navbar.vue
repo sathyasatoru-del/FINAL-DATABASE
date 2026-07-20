@@ -14,6 +14,7 @@ const links = [
   { label: 'Products', to: '/products' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
+  { label: 'Profile', to: '/profile'}
 ];
 
 function navLinkClass(isActive) {

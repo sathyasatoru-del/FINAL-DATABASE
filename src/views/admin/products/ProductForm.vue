@@ -1,44 +1,92 @@
 <script setup>
-import { reactive, ref } from 'vue';
-import { RouterLink } from 'vue-router';
+import { reactive, ref, onMounted } from 'vue';
+import { RouterLink, useRouter } from 'vue-router';
+import { productService } from '../../../services/productService';
 
+const router = useRouter();
 const imageInput = ref(null);
 
+const categories = ref([]);
+const loadingCategories = ref(false);
+const saving = ref(false);
+const error = ref(null);
+
+// Fields match ProductController@store validation exactly:
+// category_id, name, price, status, image, sku, stock, incoming, min_threshold.
+// (No brand/description fields — the backend doesn't accept or store them.)
 const product = reactive({
+  category_id: '',
   name: '',
-  brand: '',
-  category: '',
   price: '',
-  stock: '',
+  status: true, // boolean in the UI, converted to 'active'/'inactive' on submit
+  image: null,
   sku: '',
-  status: 'Active',
-  description: '',
-  image: '',
+  stock: '',
+  incoming: '',
+  min_threshold: '',
 });
 
-const categories = ['Accessories'];
+const imagePreview = ref('');
+
+async function fetchCategories() {
+  loadingCategories.value = true;
+  try {
+    const { data } = await productService.getCategories();
+    categories.value = data.data ?? data;
+  } catch (err) {
+    error.value = 'Failed to load categories';
+  } finally {
+    loadingCategories.value = false;
+  }
+}
+
+onMounted(fetchCategories);
 
 const uploadImage = (event) => {
   const file = event.target.files[0];
-
   if (!file) return;
 
-  product.image = URL.createObjectURL(file);
+  product.image = file;
+  imagePreview.value = URL.createObjectURL(file);
 };
 
 const removeImage = () => {
-  product.image = '';
+  product.image = null;
+  imagePreview.value = '';
 
   if (imageInput.value) {
     imageInput.value.value = '';
   }
 };
 
-const saveProduct = () => {
-  console.log(product);
-
-  alert('Product saved successfully!');
-};
+async function saveProduct() {
+  saving.value = true;
+  error.value = null;
+  try {
+    await productService.createProduct({
+      category_id: product.category_id,
+      name: product.name,
+      price: product.price,
+      status: product.status ? 'active' : 'inactive',
+      image: product.image,
+      sku: product.sku,
+      stock: product.stock,
+      incoming: product.incoming,
+      min_threshold: product.min_threshold,
+    });
+    router.push('/admin/products');
+  } catch (err) {
+    const data = err.response?.data;
+    // Laravel validation errors come back as an object of field -> [messages]
+    if (data?.error && typeof data.error === 'object') {
+      error.value = Object.values(data.error).flat().join(' ');
+    } else {
+      error.value = data?.error || data?.message || 'Failed to create product';
+    }
+  } finally {
+    saving.value = false;
+  }
+}
 </script>
 
 <template>
@@ -66,14 +114,19 @@ const saveProduct = () => {
 
         <button
           @click="saveProduct"
-          class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-lg transition"
+          :disabled="saving"
+          class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-lg transition disabled:opacity-60"
         >
           <i class="fa-solid fa-save mr-2"></i>
 
-          Save Product
+          {{ saving ? 'Saving...' : 'Save Product' }}
         </button>
       </div>
     </div>
+
+    <p v-if="error" class="mb-6 rounded-xl bg-red-50 px-4 py-3 text-red-600 font-semibold">
+      {{ error }}
+    </p>
 
     <!-- ================= MAIN CARD ================= -->
 
@@ -91,7 +144,7 @@ const saveProduct = () => {
             <!-- Empty -->
 
             <div
-              v-if="!product.image"
+              v-if="!imagePreview"
               class="h-[420px] flex flex-col items-center justify-center text-center p-6"
             >
               <i
@@ -124,7 +177,7 @@ const saveProduct = () => {
             <!-- Preview -->
 
             <div v-else class="relative">
-              <img :src="product.image" class="w-full h-[420px] object-cover" />
+              <img :src="imagePreview" class="w-full h-[420px] object-cover" />
 
               <button
                 type="button"
@@ -165,21 +218,8 @@ const saveProduct = () => {
               <input
                 v-model="product.name"
                 type="text"
+                required
                 placeholder="Model"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <!-- Brand -->
-
-            <div>
-              <label class="block font-semibold text-slate-700 mb-2">
-                Brand
-              </label>
-
-              <input
-                v-model="product.brand"
-                type="text"
-                placeholder="------"
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
@@ -192,12 +232,15 @@ const saveProduct = () => {
               </label>
 
               <select
-                v-model="product.category"
+                v-model="product.category_id"
+                required
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500"
               >
-                <option value="">SmartPhone</option>
-                <option v-for="item in categories" :key="item">
-                  {{ item }}
+                <option value="" disabled>
+                  {{ loadingCategories ? 'Loading...' : 'Select category' }}
+                </option>
+                <option v-for="item in categories" :key="item.id" :value="item.id">
+                  {{ item.name }}
                 </option>
               </select>
             </div>
@@ -212,22 +255,10 @@ const saveProduct = () => {
               <input
                 v-model="product.price"
                 type="number"
+                step="0.01"
+                min="0"
+                required
                 placeholder="1199"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-
-            <!-- Stock -->
-
-            <div>
-              <label class="block font-semibold text-slate-700 mb-2">
-                Stock
-              </label>
-
-              <input
-                v-model="product.stock"
-                type="number"
-                placeholder="45"
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
@@ -242,7 +273,57 @@ const saveProduct = () => {
               <input
                 v-model="product.sku"
                 type="text"
+                required
                 placeholder="IPH15PM-001"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <!-- Stock -->
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-2">
+                Stock
+              </label>
+
+              <input
+                v-model="product.stock"
+                type="number"
+                min="0"
+                required
+                placeholder="45"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <!-- Incoming -->
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-2">
+                Incoming Stock
+              </label>
+
+              <input
+                v-model="product.incoming"
+                type="number"
+                min="0"
+                placeholder="0"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <!-- Min Threshold -->
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-2">
+                Low Stock Threshold
+              </label>
+
+              <input
+                v-model="product.min_threshold"
+                type="number"
+                min="0"
+                placeholder="5"
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
@@ -258,25 +339,9 @@ const saveProduct = () => {
                 v-model="product.status"
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500"
               >
-                <option>Active</option>
-
-                <option>Inactive</option>
+                <option :value="true">Active</option>
+                <option :value="false">Inactive</option>
               </select>
-            </div>
-
-            <!-- Description -->
-
-            <div class="md:col-span-2">
-              <label class="block font-semibold text-slate-700 mb-2">
-                Description
-              </label>
-
-              <textarea
-                v-model="product.description"
-                rows="6"
-                placeholder="Write product description..."
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500 resize-none"
-              ></textarea>
             </div>
           </div>
         </div>
@@ -298,13 +363,13 @@ const saveProduct = () => {
             </h3>
           </div>
 
-          <!-- Brand -->
+          <!-- SKU -->
 
           <div class="p-5 rounded-2xl bg-slate-50">
-            <p class="text-sm text-slate-500">Brand</p>
+            <p class="text-sm text-slate-500">SKU</p>
 
             <h3 class="font-bold mt-2">
-              {{ product.brand || '-' }}
+              {{ product.sku || '-' }}
             </h3>
           </div>
 
@@ -342,11 +407,12 @@ const saveProduct = () => {
 
         <button
           type="submit"
-          class="px-8 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-lg transition"
+          :disabled="saving"
+          class="px-8 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-lg transition disabled:opacity-60"
         >
           <i class="fa-solid fa-check mr-2"></i>
 
-          Create Product
+          {{ saving ? 'Saving...' : 'Create Product' }}
         </button>
       </div>
     </form>

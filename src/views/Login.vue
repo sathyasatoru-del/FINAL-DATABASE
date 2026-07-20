@@ -1,25 +1,33 @@
 <script setup>
-import { reactive } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { useAuthStore } from '../stores/auth'
+import { reactive } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
+import { useAuthStore } from '../stores/auth';
 
-const route = useRoute()
-const router = useRouter()
-const authStore = useAuthStore()
+const router = useRouter();
+const route = useRoute();
+const auth = useAuthStore();
 
 const form = reactive({
   email: '',
   password: '',
-})
+});
 
-function submitLogin() {
-  authStore.login(form)
-  router.push(route.query.redirect || '/')
+async function handleLogin() {
+  try {
+    await auth.login(form);
+    if (auth.isAdmin) {
+      router.push('/admin');
+    } else {
+      router.push(route.query.redirect || '/');
+    }
+  } catch (err) {
+    // error message already set on auth.error
+  }
 }
 </script>
 
 <template>
-  <form class="space-y-5" @submit.prevent="submitLogin">
+  <form class="space-y-5" @submit.prevent="handleLogin">
     <div>
       <p class="text-sm font-bold uppercase tracking-[0.16em] text-[#123e72]">Login</p>
       <h1 class="mt-2 text-3xl font-bold tracking-normal">Welcome back</h1>

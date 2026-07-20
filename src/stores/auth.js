@@ -1,50 +1,75 @@
-import { defineStore } from 'pinia'
-
-const savedUser = () => {
-  try {
-    return JSON.parse(localStorage.getItem('phone-shop-user'))
-  } catch {
-    return null
-  }
-}
+import { defineStore } from 'pinia';
+import authService from '../services/authService';
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
-    user: savedUser(),
+    user: JSON.parse(localStorage.getItem('user_data')) || null,
+    token: localStorage.getItem('user_token') || null,
+    loading: false,
+    error: null,
   }),
-  getters: {
-    isAuthenticated: (state) => Boolean(state.user),
-    initials: (state) => {
-      if (!state.user?.name) {
-        return 'PS'
-      }
 
-      return state.user.name
-        .split(' ')
-        .map((part) => part[0])
-        .join('')
-        .slice(0, 2)
-        .toUpperCase()
-    },
+  getters: {
+    isAuthenticated: (state) => !!state.token,
+    // Role comes back on the user object from /login or /register.
+    isAdmin: (state) => state.user?.role === 'admin',
   },
+
   actions: {
-    login(credentials) {
-      this.user = {
-        name: credentials.name || 'Phone Shopper',
-        email: credentials.email,
+    _persist(token, user) {
+      this.token = token;
+      this.user = user;
+      localStorage.setItem('user_token', token);
+      localStorage.setItem('user_data', JSON.stringify(user));
+    },
+
+    async register(payload) {
+      this.loading = true;
+      this.error = null;
+      try {
+        const { data } = await authService.register(payload);
+        this._persist(data.token, data.user);
+        return data;
+      } catch (err) {
+        this.error = err.response?.data?.message || 'Registration failed';
+        throw err;
+      } finally {
+        this.loading = false;
       }
-      localStorage.setItem('phone-shop-user', JSON.stringify(this.user))
     },
-    register(payload) {
-      this.user = {
-        name: payload.name,
-        email: payload.email,
+
+    async login(payload) {
+      this.loading = true;
+      this.error = null;
+      try {
+        const { data } = await authService.login(payload);
+        this._persist(data.token, data.user);
+        return data;
+      } catch (err) {
+        this.error = err.response?.data?.message || 'Invalid credentials';
+        throw err;
+      } finally {
+        this.loading = false;
       }
-      localStorage.setItem('phone-shop-user', JSON.stringify(this.user))
     },
-    logout() {
-      this.user = null
-      localStorage.removeItem('phone-shop-user')
+
+    async logout() {
+      try {
+        await authService.logout();
+      } catch (err) {
+        // Even if the API call fails, clear local state so the user
+        // isn't stuck "logged in" on the frontend.
+      } finally {
+        this.token = null;
+        this.user = null;
+        localStorage.removeItem('user_token');
+        localStorage.removeItem('user_data');
+      }
     },
+
+    // There's no GET /user route on the backend yet, so on page refresh
+    // we trust the user object saved in localStorage at login time rather
+    // than re-fetching it. If you add a /user route later, this is where
+    // you'd call it to re-validate the token and refresh role/user info.
   },
-})
+});

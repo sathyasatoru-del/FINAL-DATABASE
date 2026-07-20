@@ -8,7 +8,7 @@ export const useCartStore = defineStore('cart', {
     totalItems: (state) => state.items.reduce((total, item) => total + item.quantity, 0),
     subtotal: (state) => state.items.reduce((total, item) => total + item.price * item.quantity, 0),
     shippingFee() {
-      return this.subtotal > 0 && this.subtotal < 800 ? 24 : 0
+      return this.subtotal > 0 && this.subtotal < 800 ? 5.99 : 0
     },
     tax() {
       return this.subtotal * 0.07
