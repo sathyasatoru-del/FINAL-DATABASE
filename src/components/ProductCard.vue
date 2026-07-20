@@ -1,6 +1,5 @@
 <script setup>
 import { computed } from 'vue'
-import { useCartStore } from '../stores/cart'
 import { formatPrice } from '../utils/formatPrice'
 
 const props = defineProps({
@@ -10,46 +9,50 @@ const props = defineProps({
   },
 })
 
-const cartStore = useCartStore()
-const discount = computed(() => props.product.oldPrice - props.product.price)
+const stock = computed(() => props.product.inventory?.stock ?? 0)
+
+function imageUrl(item) {
+  if (!item?.image) return 'https://placehold.co/400x400?text=No+Image'
+  const apiBase = import.meta.env.VITE_API_BASE_URL || ''
+  const origin = apiBase.replace(/\/api\/?$/, '')
+  return `${origin}/storage/${item.image}`
+}
 </script>
 
 <template>
-  <article class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
-    <RouterLink :to="`/products/${product.id}`" class="block bg-slate-100 p-6 dark:bg-slate-800">
-      <img :src="product.image" :alt="product.name" class="mx-auto h-44 object-contain" />
-    </RouterLink>
-
-    <div class="space-y-4 p-5">
-      <div class="space-y-1">
-        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#123e72] dark:text-[#7dd3fc]">
-          {{ product.brand }} &middot; {{ product.category }}
-        </p>
-        <RouterLink :to="`/products/${product.id}`" class="block text-lg font-bold text-slate-950 hover:text-[#123e72] dark:text-white dark:hover:text-[#7dd3fc]">
-          {{ product.name }}
-        </RouterLink>
-        <p class="text-sm text-slate-500 dark:text-slate-400">{{ product.storage }} &middot; {{ product.color }}</p>
-      </div>
-
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <p class="text-xl font-bold">{{ formatPrice(product.price) }}</p>
-          <p v-if="discount > 0" class="text-sm text-slate-500">
-            Save {{ formatPrice(discount) }}
-          </p>
-        </div>
-        <p class="rounded-lg bg-amber-100 px-2.5 py-1 text-sm font-semibold text-amber-800">
-          {{ product.rating.toFixed(1) }}
-        </p>
-      </div>
-
-      <button
-        type="button"
-        class="w-full rounded-lg bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1d5a99] dark:bg-white dark:text-slate-950 dark:hover:bg-[#7dd3fc]"
-        @click="cartStore.addItem(product)"
-      >
-        Add to cart
-      </button>
+  <RouterLink
+    :to="`/products/${product.id}`"
+    class="group block overflow-hidden rounded-lg border border-slate-200 bg-white transition hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
+  >
+    <div class="aspect-square overflow-hidden bg-slate-50 dark:bg-slate-950">
+      <img
+        :src="imageUrl(product)"
+        :alt="product.name"
+        class="h-full w-full object-contain p-6 transition group-hover:scale-105"
+      />
     </div>
-  </article>
+
+    <div class="space-y-2 p-4">
+      <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#123e72] dark:text-[#7dd3fc]">
+        {{ product.category?.name }}
+      </p>
+
+      <h3 class="font-bold tracking-normal text-slate-900 dark:text-white">
+        {{ product.name }}
+      </h3>
+
+      <div class="flex items-center justify-between pt-1">
+        <p class="text-lg font-bold">{{ formatPrice(product.price) }}</p>
+        <span
+          v-if="stock === 0"
+          class="text-xs font-semibold text-red-500"
+        >
+          Out of stock
+        </span>
+        <span v-else class="text-xs font-semibold text-slate-400">
+          {{ stock }} in stock
+        </span>
+      </div>
+    </div>
+  </RouterLink>
 </template>

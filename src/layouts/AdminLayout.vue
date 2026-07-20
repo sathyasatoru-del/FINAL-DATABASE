@@ -1,5 +1,5 @@
 <script setup>
-import AdminSidebar from '../components/admin/AdminSidebar.vue'
+import AdminSidebar from "../components/admin/AdminSidebar.vue";
 </script>
 
 <template>

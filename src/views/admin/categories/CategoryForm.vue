@@ -1,22 +1,33 @@
 <script setup>
 import { ref } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
+import categoryService from '../../../services/categoryService';
 
 const router = useRouter();
 
 const category = ref({
   name: '',
-  description: '',
   status: true,
 });
 
-const submitCategory = () => {
-  console.log(category.value);
+const saving = ref(false);
+const error = ref(null);
 
-  // call backend API here
-
-  router.push('/admin/category');
-};
+async function submitCategory() {
+  saving.value = true;
+  error.value = null;
+  try {
+    await categoryService.create({
+      name: category.value.name,
+      status: category.value.status ? 'active' : 'inactive',
+    });
+    router.push('/admin/category');
+  } catch (err) {
+    error.value = err.response?.data?.error || err.response?.data?.message || 'Failed to create category';
+  } finally {
+    saving.value = false;
+  }
+}
 </script>
 
 <template>
@@ -42,6 +53,10 @@ const submitCategory = () => {
 
     <!-- Form Card -->
     <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 max-w-4xl mx-auto">
+      <p v-if="error" class="mb-6 rounded-xl bg-red-50 px-4 py-3 text-red-600 font-semibold">
+        {{ error }}
+      </p>
+
       <form @submit.prevent="submitCategory" class="space-y-7">
         <!-- Category Name -->
         <div>
@@ -53,22 +68,11 @@ const submitCategory = () => {
             <input
               v-model="category.name"
               type="text"
+              required
               placeholder="Enter category name"
               class="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
             />
           </div>
-        </div>
-
-        <!-- Description -->
-        <div>
-          <label class="block font-semibold mb-2"> Description </label>
-
-          <textarea
-            v-model="category.description"
-            rows="5"
-            placeholder="Enter category description"
-            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none resize-none"
-          ></textarea>
         </div>
 
         <!-- Status -->
@@ -109,11 +113,12 @@ const submitCategory = () => {
 
           <button
             type="submit"
-            class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-lg transition"
+            :disabled="saving"
+            class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-lg transition disabled:opacity-60"
           >
             <i class="fa-solid fa-save mr-2"></i>
 
-            Save Category
+            {{ saving ? 'Saving...' : 'Save Category' }}
           </button>
         </div>
       </form>

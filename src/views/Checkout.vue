@@ -2,6 +2,7 @@
 import { reactive, ref } from 'vue'
 import { useAuthStore } from '../stores/auth'
 import { useCartStore } from '../stores/cart'
+import { orderService } from '../services/orderService'
 import { formatPrice } from '../utils/formatPrice'
 import { validateCheckoutForm } from '../utils/validation'
 
@@ -9,6 +10,8 @@ const authStore = useAuthStore()
 const cartStore = useCartStore()
 const errors = ref({})
 const orderPlaced = ref(false)
+const placing = ref(false)
+const submitError = ref(null)
 
 const form = reactive({
   name: authStore.user?.name || '',
@@ -18,7 +21,7 @@ const form = reactive({
   paymentMethod: 'card',
 })
 
-function submitOrder() {
+async function submitOrder() {
   const validation = validateCheckoutForm(form)
   errors.value = validation.errors
 
@@ -26,8 +29,33 @@ function submitOrder() {
     return
   }
 
-  orderPlaced.value = true
-  cartStore.clearCart()
+  placing.value = true
+  submitError.value = null
+
+  try {
+    // Backend only accepts payment, delivery, and items — name/email come
+    // from the authenticated user's token, not the form.
+    await orderService.createOrder({
+      payment: form.paymentMethod,
+      delivery: `${form.address} (Phone: ${form.phone})`,
+      items: cartStore.items.map((item) => ({
+        product_id: item.id,
+        quantity: item.quantity,
+      })),
+    })
+
+    orderPlaced.value = true
+    cartStore.clearCart()
+  } catch (err) {
+    const data = err.response?.data
+    if (data?.error && typeof data.error === 'object') {
+      submitError.value = Object.values(data.error).flat().join(' ')
+    } else {
+      submitError.value = data?.error || data?.message || 'Failed to place order'
+    }
+  } finally {
+    placing.value = false
+  }
 }
 </script>
 
@@ -35,7 +63,7 @@ function submitOrder() {
   <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
     <div v-if="orderPlaced" class="mx-auto max-w-2xl rounded-lg border border-emerald-200 bg-emerald-50 p-8 text-center text-emerald-950">
       <h1 class="text-3xl font-bold tracking-normal">Order placed</h1>
-      <p class="mt-3">Thanks, {{ form.name }}. Your starter checkout flow is working.</p>
+      <p class="mt-3">Thanks, {{ form.name }}. Your order has been received.</p>
       <RouterLink to="/products" class="mt-6 inline-flex rounded-lg bg-emerald-700 px-5 py-3 text-sm font-semibold text-white">
         Shop more phones
       </RouterLink>
@@ -47,6 +75,10 @@ function submitOrder() {
           <p class="text-sm font-bold uppercase tracking-[0.16em] text-[#123e72] dark:text-[#7dd3fc]">Checkout</p>
           <h1 class="mt-2 text-3xl font-bold tracking-normal">Delivery details</h1>
         </div>
+
+        <p v-if="submitError" class="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">
+          {{ submitError }}
+        </p>
 
         <div class="grid gap-4 sm:grid-cols-2">
           <label class="grid gap-2 text-sm font-semibold">
@@ -82,8 +114,12 @@ function submitOrder() {
           </label>
         </div>
 
-        <button type="submit" class="mt-6 rounded-lg bg-[#123e72] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1d5a99]">
-          Place order
+        <button
+          type="submit"
+          :disabled="placing"
+          class="mt-6 rounded-lg bg-[#123e72] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1d5a99] disabled:opacity-60"
+        >
+          {{ placing ? 'Placing order...' : 'Place order' }}
         </button>
       </form>
 
