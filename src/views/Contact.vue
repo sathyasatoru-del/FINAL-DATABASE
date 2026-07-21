@@ -53,7 +53,7 @@ function submitMessage() {
             <div>
               <p class="font-semibold text-slate-950 dark:text-white">Email</p>
 
-              <p>support@phoneshop.com</p>
+              <p>sathyasatoru@gmail.com.com</p>
             </div>
           </div>
 
@@ -68,7 +68,7 @@ function submitMessage() {
             <div>
               <p class="font-semibold text-slate-950 dark:text-white">Phone</p>
 
-              <p>+855 12 345 678</p>
+              <p>+855 12829114</p>
             </div>
           </div>
 

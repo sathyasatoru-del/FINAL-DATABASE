@@ -101,7 +101,7 @@ export default {
 
     const slides = [
       {
-        title:"Latest iPhone Collection",
+        title:"Latest Phone Collection",
         desc:"Discover the newest smartphones",
         image:"https://www.ztedevices.com.my/storage/products/86/2f49769c737be0e1c312bde34abb347c.jpg"
       },
@@ -115,7 +115,7 @@ export default {
       {
         title:"Gaming Phones",
         desc:"High performance devices for gamers",
-        image:"https://cdn.mos.cms.futurecdn.net/PkBshAgGzPYXpEGucVr5kg.jpg"
+        image:"https://rog.asus.com/media/1615613386121.jpg"
       }
     ];
 

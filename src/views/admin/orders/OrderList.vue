@@ -30,7 +30,7 @@ async function fetchOrders() {
   error.value = null;
   try {
     const { data } = await orderService.getOrders({
-      per_page: 15,
+      per_page: 10,
       page: currentPage.value,
     });
     const paginator = data.data ?? data;
@@ -268,7 +268,7 @@ function visiblePages() {
                       }"
                       class="w-9 h-9 rounded-lg bg-slate-50 text-slate-500 hover:bg-blue-600 hover:text-white transition-colors flex items-center justify-center"
                     >
-                      <i class="fa-solid fa-arrow-right text-xs"></i>
+                      <i class="fa-solid fa-arrow-right text-xs "></i>
                     </RouterLink>
                   </div>
                 </td>
@@ -297,7 +297,7 @@ function visiblePages() {
             @click="goToPage(page)"
             :class="[
               currentPage === page
-                ? 'bg-indigo-600 text-white shadow-sm'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50',
               'w-9 h-9 rounded-lg text-sm font-medium transition-colors',
             ]"
@@ -314,6 +314,9 @@ function visiblePages() {
           <i class="fa-solid fa-chevron-right text-xs"></i>
         </button>
       </div>
+
     </div>
+    
   </div>
+  
 </template>

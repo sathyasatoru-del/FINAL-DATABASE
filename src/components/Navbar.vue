@@ -14,7 +14,7 @@ const links = [
   { label: 'Products', to: '/products' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
-  { label: 'Profile', to: '/profile'}
+  { label: 'Profile', to: '/profile' },
 ];
 
 function navLinkClass(isActive) {
@@ -52,7 +52,7 @@ function mobileLinkClass(isActive) {
           class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-white text-sm font-black text-[#071f43] shadow-sm"
         >
           PS
-        </span>
+        </span> 
         <span class="min-w-0">
           <span class="block truncate text-base font-bold sm:text-lg"
             >Phone Shop</span
@@ -84,6 +84,7 @@ function mobileLinkClass(isActive) {
                 'fas fa-mobile-screen': link.label === 'Products',
                 'fas fa-circle-info': link.label === 'About',
                 'fas fa-envelope': link.label === 'Contact',
+                'fas fa-user': link.label === 'Profile',
               }"
               class="text-white"
             ></i>

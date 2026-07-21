@@ -165,7 +165,7 @@ function statusClass(status) {
             to="/products"
             class="mt-5 inline-flex rounded-lg bg-[#123e72] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1d5a99]"
           >
-            Start Shopping
+           <span class="text-white"> Start Shopping</span>
           </RouterLink>
         </div>
 

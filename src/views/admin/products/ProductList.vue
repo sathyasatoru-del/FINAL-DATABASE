@@ -28,6 +28,33 @@ const search = ref('');
 const statusFilter = ref(''); // '' | 'active' | 'inactive'
 const categoryFilter = ref(''); // '' | category id
 
+/* ============================================================
+   Sorting (client-side, applied on top of the current page)
+============================================================ */
+
+const sortKey = ref(''); // '' | 'name' | 'category' | 'price' | 'stock' | 'status'
+const sortOrder = ref('asc'); // 'asc' | 'desc'
+
+function toggleSort(key) {
+  if (sortKey.value === key) {
+    // clicking the same header again flips direction, a third click clears it
+    if (sortOrder.value === 'asc') {
+      sortOrder.value = 'desc';
+    } else {
+      sortKey.value = '';
+      sortOrder.value = 'asc';
+    }
+  } else {
+    sortKey.value = key;
+    sortOrder.value = 'asc';
+  }
+}
+
+function sortIcon(key) {
+  if (sortKey.value !== key) return 'fa-sort';
+  return sortOrder.value === 'asc' ? 'fa-sort-up' : 'fa-sort-down';
+}
+
 async function fetchCategories() {
   try {
     const { data } = await productService.getCategories();
@@ -72,11 +99,54 @@ onMounted(() => {
 watch([currentPage, statusFilter, categoryFilter], fetchProducts);
 
 const filteredProducts = computed(() => {
-  if (!search.value.trim()) return products.value;
-  const keyword = search.value.toLowerCase();
-  return products.value.filter((product) =>
-    product.name.toLowerCase().includes(keyword),
-  );
+  let list = products.value;
+
+  if (search.value.trim()) {
+    const keyword = search.value.toLowerCase();
+    list = list.filter((product) =>
+      product.name.toLowerCase().includes(keyword),
+    );
+  }
+
+  if (!sortKey.value) return list;
+
+  const dir = sortOrder.value === 'asc' ? 1 : -1;
+  const sorted = [...list].sort((a, b) => {
+    let aVal;
+    let bVal;
+
+    switch (sortKey.value) {
+      case 'name':
+        aVal = a.name?.toLowerCase() ?? '';
+        bVal = b.name?.toLowerCase() ?? '';
+        break;
+      case 'category':
+        aVal = a.category?.name?.toLowerCase() ?? '';
+        bVal = b.category?.name?.toLowerCase() ?? '';
+        break;
+      case 'price':
+        aVal = Number(a.price) || 0;
+        bVal = Number(b.price) || 0;
+        break;
+      case 'stock':
+        aVal = stockValue(a);
+        bVal = stockValue(b);
+        break;
+      case 'status':
+        aVal = a.status ?? '';
+        bVal = b.status ?? '';
+        break;
+      default:
+        aVal = '';
+        bVal = '';
+    }
+
+    if (aVal < bVal) return -1 * dir;
+    if (aVal > bVal) return 1 * dir;
+    return 0;
+  });
+
+  return sorted;
 });
 
 /* ============================================================
@@ -339,24 +409,55 @@ const closeEditModal = () => {
         </div>
 
         <div class="flex flex-wrap gap-3">
-          <select
-            v-model="statusFilter"
-            class="px-5 py-2 rounded-full font-medium bg-gray-100 text-gray-700 border-0"
-          >
-            <option value="">All Statuses</option>
-            <option value="active">Active</option>
-            <option value="inactive">Inactive</option>
-          </select>
+          <div class="flex flex-wrap items-center gap-4">
 
-          <select
-            v-model="categoryFilter"
-            class="px-5 py-2 rounded-full font-medium bg-gray-100 text-gray-700 border-0"
-          >
-            <option value="">All Categories</option>
-            <option v-for="cat in categories" :key="cat.id" :value="cat.id">
-              {{ cat.name }}
-            </option>
-          </select>
+  <!-- Status Filter -->
+  <div class="relative">
+    <i
+      class="fas fa-toggle-on absolute left-4 top-1/2 -translate-y-1/2 text-blue-500"
+    ></i>
+
+    <select
+      v-model="statusFilter"
+      class="w-52 appearance-none rounded-2xl border border-gray-200 bg-white py-3 pl-11 pr-10 text-sm font-semibold text-gray-700 shadow-sm transition-all duration-200 hover:border-blue-500 hover:shadow-lg focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100"
+    >
+      <option value="">All Statuses</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+
+    <i
+      class="fas fa-chevron-down pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-xs"
+    ></i>
+  </div>
+
+  <!-- Category Filter -->
+  <div class="relative">
+    <i
+      class="fas fa-layer-group absolute left-4 top-1/2 -translate-y-1/2 text-indigo-500"
+    ></i>
+
+    <select
+      v-model="categoryFilter"
+      class="w-60 appearance-none rounded-2xl border border-gray-200 bg-white py-3 pl-11 pr-10 text-sm font-semibold text-gray-700 shadow-sm transition-all duration-200 hover:border-indigo-500 hover:shadow-lg focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-100"
+    >
+      <option value="">All Categories</option>
+
+      <option
+        v-for="cat in categories"
+        :key="cat.id"
+        :value="cat.id"
+      >
+        {{ cat.name }}
+      </option>
+    </select>
+
+    <i
+      class="fas fa-chevron-down pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-xs"
+    ></i>
+  </div>
+
+</div>
         </div>
       </div>
     </div>
@@ -380,11 +481,41 @@ const closeEditModal = () => {
                   class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
                 />
               </th>
-              <th class="px-6 py-5">Product</th>
-              <th class="px-6 py-5">Category</th>
-              <th class="px-6 py-5">Price</th>
-              <th class="px-6 py-5">Stock</th>
-              <th class="px-6 py-5">Status</th>
+              <th
+                class="px-6 py-5 cursor-pointer select-none hover:text-gray-700"
+                @click="toggleSort('name')"
+              >
+                Product
+                <i :class="['fa-solid', sortIcon('name'), 'ml-1']"></i>
+              </th>
+              <th
+                class="px-6 py-5 cursor-pointer select-none hover:text-gray-700"
+                @click="toggleSort('category')"
+              >
+                Category
+                <i :class="['fa-solid', sortIcon('category'), 'ml-1']"></i>
+              </th>
+              <th
+                class="px-6 py-5 cursor-pointer select-none hover:text-gray-700"
+                @click="toggleSort('price')"
+              >
+                Price
+                <i :class="['fa-solid', sortIcon('price'), 'ml-1']"></i>
+              </th>
+              <th
+                class="px-6 py-5 cursor-pointer select-none hover:text-gray-700"
+                @click="toggleSort('stock')"
+              >
+                Stock
+                <i :class="['fa-solid', sortIcon('stock'), 'ml-1']"></i>
+              </th>
+              <th
+                class="px-6 py-5 cursor-pointer select-none hover:text-gray-700"
+                @click="toggleSort('status')"
+              >
+                Status
+                <i :class="['fa-solid', sortIcon('status'), 'ml-1']"></i>
+              </th>
               <th class="px-6 py-5 text-center">Actions</th>
             </tr>
           </thead>
@@ -487,46 +618,45 @@ const closeEditModal = () => {
         </table>
       </div>
     </div>
-  </div>
-
-  <!-- Pagination (server-side) -->
-  <div
-    v-if="lastPage > 1"
-    class="flex items-center justify-center gap-4 mt-8 pb-8"
-  >
-    <button
-      @click="currentPage > 1 && currentPage--"
-      :disabled="currentPage === 1"
-      class="px-5 py-3 rounded-2xl bg-gray-100 text-gray-700 font-semibold hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition"
+    <!-- Pagination (server-side) -->
+    <div
+      v-if="lastPage > 1"
+      class="flex items-center justify-center gap-4 mt-8 pb-8"
     >
-      <i class="fa-solid fa-chevron-left mr-2"></i>
-      Previous
-    </button>
-
-    <div class="flex gap-3">
       <button
-        v-for="page in lastPage"
-        :key="page"
-        @click="currentPage = page"
-        :class="[
-          currentPage === page
-            ? 'bg-blue-600 text-white shadow-lg'
-            : 'bg-gray-100 text-gray-700 hover:bg-gray-200',
-          'w-11 h-11 rounded-xl font-semibold transition',
-        ]"
+        @click="currentPage > 1 && currentPage--"
+        :disabled="currentPage === 1"
+        class="px-5 py-3 rounded-2xl bg-gray-100 text-gray-700 font-semibold hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition"
       >
-        {{ page }}
+        <i class="fa-solid fa-chevron-left mr-2"></i>
+        Previous
+      </button>
+
+      <div class="flex gap-3">
+        <button
+          v-for="page in lastPage"
+          :key="page"
+          @click="currentPage = page"
+          :class="[
+            currentPage === page
+              ? 'bg-blue-600 text-white shadow-lg'
+              : 'bg-gray-100 text-gray-700 hover:bg-gray-200',
+            'w-11 h-11 rounded-xl font-semibold transition',
+          ]"
+        >
+          {{ page }}
+        </button>
+      </div>
+
+      <button
+        @click="currentPage < lastPage && currentPage++"
+        :disabled="currentPage === lastPage"
+        class="px-5 py-3 rounded-2xl bg-blue-600 text-white font-semibold hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
+      >
+        Next
+        <i class="fa-solid fa-chevron-right ml-2"></i>
       </button>
     </div>
-
-    <button
-      @click="currentPage < lastPage && currentPage++"
-      :disabled="currentPage === lastPage"
-      class="px-5 py-3 rounded-2xl bg-blue-600 text-white font-semibold hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
-    >
-      Next
-      <i class="fa-solid fa-chevron-right ml-2"></i>
-    </button>
   </div>
 
   <!-- Edit Product Modal -->

@@ -80,7 +80,7 @@ const team = [
   {
     name: 'SAMNANG THARITH',
     role: 'QA & Testing',
-    image: rith ,
+    image: rith,
   },
 ];
 </script>
@@ -263,11 +263,12 @@ const team = [
           Browse our latest collection and discover amazing deals today.
         </p>
 
-        <button
-          class="mt-8 rounded-xl bg-white px-8 py-3 font-semibold text-[#123e72] transition hover:scale-105"
+        <RouterLink
+          to="/products"
+          class="mt-8 inline-block rounded-xl bg-white px-8 py-3 font-semibold text-[#123e72] transition hover:scale-105"
         >
-          Shop Now
-        </button>
+          <span class="text-black">Shop Now</span>
+        </RouterLink>
       </div>
     </section>
   </div>

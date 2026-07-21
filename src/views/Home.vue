@@ -18,6 +18,8 @@ import logo9 from '../assets/logos/9.svg';
 import logo10 from '../assets/logos/10.svg';
 import logo11 from '../assets/logos/11.svg';
 
+import appPreview from '../assets/images/mobile.jpg';
+
 const logos = [
   logo1,
   logo2,
@@ -105,25 +107,26 @@ const features = [
 
 const testimonials = [
   {
-    name: 'Sarah Johnson',
+    name: 'Kim Jong Un',
     role: 'Verified Buyer',
     comment:
-      'Amazing selection and fast shipping! The phone arrived in perfect condition.',
+      'Great product quality and excellent service. The phone arrived quickly and works perfectly.',
     rating: 5,
     icon: 'fas fa-user-circle',
   },
   {
-    name: 'Mike Chen',
+    name: 'Vladimir Putin',
     role: 'Verified Buyer',
-    comment: 'Best prices I found online. Customer service was very helpful!',
+    comment:
+      'Excellent phone quality and fast delivery. The product arrived in perfect condition.',
     rating: 5,
     icon: 'fas fa-user-circle',
   },
   {
-    name: 'Emma Davis',
+    name: 'Xi Jinping',
     role: 'Verified Buyer',
     comment:
-      'Great quality products and excellent packaging. Highly recommend!',
+      'Excellent product quality and smooth shopping experience. The phone arrived safely and works perfectly.',
     rating: 5,
     icon: 'fas fa-user-circle',
   },
@@ -180,31 +183,40 @@ const dealsOfDay = [
     </section>
 
     <!-- Categories Section -->
-    <section data-reveal class="reveal-item reveal-up py-16 sm:py-20">
+    <section
+      data-reveal
+      class="reveal-item reveal-up py-16 sm:py-20 bg-slate-50 dark:bg-[#020617]"
+    >
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
         <div
-          class="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+          class="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
         >
           <div class="max-w-2xl">
             <p
-              class="text-sm font-bold uppercase tracking-[0.16em] text-[#123e72] dark:text-[#7dd3fc]"
+              class="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-[#123e72] dark:text-[#7dd3fc]"
             >
+              <i class="fas fa-layer-group"></i>
               Browse Collection
             </p>
+
             <h2
-              class="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl"
+              class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl"
             >
               Shop by Category
             </h2>
-            <p class="mt-2 text-slate-600 dark:text-slate-400">
-              Discover our wide range of premium smartphones and accessories
+
+            <p class="mt-3 text-slate-600 dark:text-slate-400">
+              Explore smartphones, accessories, and premium tech products from
+              top brands.
             </p>
           </div>
+
           <RouterLink
             to="/products"
             class="group mt-6 inline-flex items-center gap-2 rounded-lg bg-[#123e72] px-6 py-2.5 font-semibold text-white transition-all duration-500 hover:bg-[#0b2a52] hover:shadow-lg dark:bg-blue-600 dark:hover:bg-blue-700"
           >
-            <span class="text-white">Shop Now</span>
+            <span class="text-white">Shop now</span>
 
             <i
               class="fas fa-arrow-right text-sm transition-transform text-white duration-300 group-hover:translate-x-1"
@@ -212,12 +224,13 @@ const dealsOfDay = [
           </RouterLink>
         </div>
 
+        <!-- Categories -->
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <CategoryCard
             v-for="category in categoryOptions"
             :key="category.slug"
             :category="category"
-            class="transition-transform duration-300 hover:shadow-lg"
+            class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-white/10 dark:bg-slate-900"
           />
         </div>
       </div>
@@ -493,20 +506,13 @@ const dealsOfDay = [
           </div>
 
           <div class="flex items-center justify-center">
-            <div
-              class="rounded-2xl bg-gradient-to-br from-slate-200 to-slate-300 p-8 dark:from-slate-700 dark:to-slate-800"
-            >
-              <div class="flex h-80 items-center justify-center">
-                <div class="text-center">
-                  <i
-                    class="fas fa-mobile-alt mb-4 text-6xl text-[#123e72] dark:text-[#7dd3fc]"
-                  ></i>
-                  <p
-                    class="mt-4 font-semibold text-slate-700 dark:text-slate-300"
-                  >
-                    Mobile App Preview
-                  </p>
-                </div>
+            <div>
+              <div class="flex h-[500px] items-center justify-center bg-white">
+                <img
+                  :src="appPreview"
+                  alt="Mobile App Preview"
+                  class="h-full w-auto rounded-xl object-contain"
+                />
               </div>
             </div>
           </div>
