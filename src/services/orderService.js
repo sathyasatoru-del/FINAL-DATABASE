@@ -23,6 +23,7 @@ export const orderService = {
   updateStatus(id, status) {
     return api.put(`/orders/${id}/status`, { status });
   },
+  
 };
 
 export default orderService;

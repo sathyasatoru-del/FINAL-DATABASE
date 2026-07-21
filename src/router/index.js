@@ -26,6 +26,7 @@ import CategoryForm from "../views/admin/categories/CategoryForm.vue";
 import ProductForm from "../views/admin/products/ProductForm.vue";
 import UserDetail from "../views/admin/users/UserDetail.vue";
 import OrderDetail from "../views/admin/orders/OrderDetail.vue";
+import Info from "../components/Info.vue";
 
 const routes = [
   {
@@ -64,6 +65,12 @@ const routes = [
         name: "about",
         component: About,
       },
+      {
+        path: "info",
+        name: "info",
+        component: Info,
+      },
+
       {
         path: "contact",
         name: "contact",

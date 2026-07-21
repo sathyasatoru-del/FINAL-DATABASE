@@ -103,7 +103,7 @@ export default {
       {
         title:"Latest iPhone Collection",
         desc:"Discover the newest smartphones",
-        image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd"
+        image:"https://www.ztedevices.com.my/storage/products/86/2f49769c737be0e1c312bde34abb347c.jpg"
       },
 
       {
@@ -115,7 +115,7 @@ export default {
       {
         title:"Gaming Phones",
         desc:"High performance devices for gamers",
-        image:"https://images.unsplash.com/photo-1605236453806-6ff36851218e"
+        image:"https://cdn.mos.cms.futurecdn.net/PkBshAgGzPYXpEGucVr5kg.jpg"
       }
     ];
 

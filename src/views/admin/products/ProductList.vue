@@ -52,7 +52,10 @@ async function fetchProducts() {
     products.value = paginator.data ?? paginator;
     lastPage.value = paginator.last_page ?? 1;
   } catch (err) {
-    error.value = err.response?.data?.error || err.response?.data?.message || 'Failed to load products';
+    error.value =
+      err.response?.data?.error ||
+      err.response?.data?.message ||
+      'Failed to load products';
   } finally {
     loading.value = false;
   }
@@ -71,7 +74,9 @@ watch([currentPage, statusFilter, categoryFilter], fetchProducts);
 const filteredProducts = computed(() => {
   if (!search.value.trim()) return products.value;
   const keyword = search.value.toLowerCase();
-  return products.value.filter((product) => product.name.toLowerCase().includes(keyword));
+  return products.value.filter((product) =>
+    product.name.toLowerCase().includes(keyword),
+  );
 });
 
 /* ============================================================
@@ -117,7 +122,9 @@ const selectedProducts = ref([]);
 
 const toggleSelect = (id) => {
   if (selectedProducts.value.includes(id)) {
-    selectedProducts.value = selectedProducts.value.filter((productId) => productId !== id);
+    selectedProducts.value = selectedProducts.value.filter(
+      (productId) => productId !== id,
+    );
   } else {
     selectedProducts.value.push(id);
   }
@@ -126,14 +133,18 @@ const toggleSelect = (id) => {
 const isAllSelected = computed(() => {
   return (
     filteredProducts.value.length > 0 &&
-    filteredProducts.value.every((product) => selectedProducts.value.includes(product.id))
+    filteredProducts.value.every((product) =>
+      selectedProducts.value.includes(product.id),
+    )
   );
 });
 
 const selectAll = () => {
   const ids = filteredProducts.value.map((product) => product.id);
   if (ids.every((id) => selectedProducts.value.includes(id))) {
-    selectedProducts.value = selectedProducts.value.filter((id) => !ids.includes(id));
+    selectedProducts.value = selectedProducts.value.filter(
+      (id) => !ids.includes(id),
+    );
   } else {
     selectedProducts.value = [...new Set([...selectedProducts.value, ...ids])];
   }
@@ -146,12 +157,17 @@ async function confirmBulkDelete() {
   bulkDeleting.value = true;
   try {
     // Backend has no bulk-delete endpoint, so fire individual DELETE calls.
-    await Promise.all(selectedProducts.value.map((id) => productService.deleteProduct(id)));
-    products.value = products.value.filter((product) => !selectedProducts.value.includes(product.id));
+    await Promise.all(
+      selectedProducts.value.map((id) => productService.deleteProduct(id)),
+    );
+    products.value = products.value.filter(
+      (product) => !selectedProducts.value.includes(product.id),
+    );
     selectedProducts.value = [];
     showBulkDeleteConfirm.value = false;
   } catch (err) {
-    error.value = err.response?.data?.error || 'Failed to delete one or more products';
+    error.value =
+      err.response?.data?.error || 'Failed to delete one or more products';
   } finally {
     bulkDeleting.value = false;
   }
@@ -175,8 +191,12 @@ async function confirmDeleteProduct() {
   deleting.value = true;
   try {
     await productService.deleteProduct(productToDelete.value.id);
-    products.value = products.value.filter((product) => product.id !== productToDelete.value.id);
-    selectedProducts.value = selectedProducts.value.filter((id) => id !== productToDelete.value.id);
+    products.value = products.value.filter(
+      (product) => product.id !== productToDelete.value.id,
+    );
+    selectedProducts.value = selectedProducts.value.filter(
+      (id) => id !== productToDelete.value.id,
+    );
     showDeleteConfirm.value = false;
     productToDelete.value = null;
   } catch (err) {
@@ -238,7 +258,9 @@ async function updateProduct() {
     });
 
     const updated = data.data ?? data;
-    const index = products.value.findIndex((product) => product.id === editForm.value.id);
+    const index = products.value.findIndex(
+      (product) => product.id === editForm.value.id,
+    );
     if (index !== -1) {
       products.value[index] = { ...products.value[index], ...updated };
     }
@@ -249,7 +271,8 @@ async function updateProduct() {
     if (respData?.error && typeof respData.error === 'object') {
       error.value = Object.values(respData.error).flat().join(' ');
     } else {
-      error.value = respData?.error || respData?.message || 'Failed to update product';
+      error.value =
+        respData?.error || respData?.message || 'Failed to update product';
     }
   } finally {
     saving.value = false;
@@ -264,7 +287,9 @@ const closeEditModal = () => {
 <template>
   <div class="min-h-screen bg-[#f5f7fb] p-6 lg:p-8">
     <!-- Header -->
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-8">
+    <div
+      class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-8"
+    >
       <div>
         <h1 class="text-4xl font-bold text-gray-900">Products</h1>
       </div>
@@ -289,15 +314,22 @@ const closeEditModal = () => {
       </div>
     </div>
 
-    <p v-if="error" class="mb-6 rounded-xl bg-red-50 px-4 py-3 text-red-600 font-semibold">
+    <p
+      v-if="error"
+      class="mb-6 rounded-xl bg-red-50 px-4 py-3 text-red-600 font-semibold"
+    >
       {{ error }}
     </p>
 
     <!-- Search + Filters Card -->
     <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 mb-8">
-      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-5">
+      <div
+        class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-5"
+      >
         <div class="relative w-full xl:max-w-md">
-          <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <i
+            class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"
+          ></i>
           <input
             v-model="search"
             type="text"
@@ -332,7 +364,10 @@ const closeEditModal = () => {
     <p v-if="loading" class="text-slate-500 mb-6">Loading products...</p>
 
     <!-- Product Table Card -->
-    <div v-else class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+    <div
+      v-else
+      class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden"
+    >
       <div class="overflow-x-auto">
         <table class="w-full">
           <thead class="bg-gray-50 border-b border-gray-200">
@@ -371,23 +406,33 @@ const closeEditModal = () => {
 
               <td class="px-6 py-5">
                 <div class="flex items-center gap-4">
-                  <div class="w-14 h-14 rounded-xl overflow-hidden border border-gray-200 bg-gray-100">
+                  <div
+                    class="w-14 h-14 rounded-xl overflow-hidden border border-gray-200 bg-gray-100"
+                  >
                     <img
                       :src="imageUrl(item)"
                       :alt="item.name"
                       class="w-full h-full object-cover"
-                      @error="($event) => ($event.target.src = 'https://placehold.co/56x56?text=No+Image')"
+                      @error="
+                        ($event) =>
+                          ($event.target.src =
+                            'https://placehold.co/56x56?text=No+Image')
+                      "
                     />
                   </div>
                   <div>
                     <h3 class="font-bold text-gray-900">{{ item.name }}</h3>
-                    <p class="text-sm text-gray-500 mt-1">{{ item.inventory?.sku }}</p>
+                    <p class="text-sm text-gray-500 mt-1">
+                      {{ item.inventory?.sku }}
+                    </p>
                   </div>
                 </div>
               </td>
 
               <td class="px-6 py-5">
-                <span class="px-4 py-2 rounded-full bg-blue-50 text-blue-700 font-medium text-sm">
+                <span
+                  class="px-4 py-2 rounded-full bg-blue-50 text-blue-700 font-medium text-sm"
+                >
                   {{ item.category?.name ?? '—' }}
                 </span>
               </td>
@@ -410,7 +455,12 @@ const closeEditModal = () => {
               </td>
 
               <td class="px-6 py-5">
-                <span :class="[statusClass(item.status), 'px-4 py-2 rounded-full text-sm font-semibold capitalize']">
+                <span
+                  :class="[
+                    statusClass(item.status),
+                    'px-4 py-2 rounded-full text-sm font-semibold capitalize',
+                  ]"
+                >
                   {{ item.status }}
                 </span>
               </td>
@@ -440,7 +490,10 @@ const closeEditModal = () => {
   </div>
 
   <!-- Pagination (server-side) -->
-  <div v-if="lastPage > 1" class="flex items-center justify-center gap-4 mt-8 pb-8">
+  <div
+    v-if="lastPage > 1"
+    class="flex items-center justify-center gap-4 mt-8 pb-8"
+  >
     <button
       @click="currentPage > 1 && currentPage--"
       :disabled="currentPage === 1"
@@ -456,7 +509,9 @@ const closeEditModal = () => {
         :key="page"
         @click="currentPage = page"
         :class="[
-          currentPage === page ? 'bg-blue-600 text-white shadow-lg' : 'bg-gray-100 text-gray-700 hover:bg-gray-200',
+          currentPage === page
+            ? 'bg-blue-600 text-white shadow-lg'
+            : 'bg-gray-100 text-gray-700 hover:bg-gray-200',
           'w-11 h-11 rounded-xl font-semibold transition',
         ]"
       >
@@ -475,11 +530,19 @@ const closeEditModal = () => {
   </div>
 
   <!-- Edit Product Modal -->
-  <div v-if="showEditModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-    <div class="w-[600px] rounded-3xl bg-white p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+  <div
+    v-if="showEditModal"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
+  >
+    <div
+      class="w-150 rounded-3xl bg-white p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
+    >
       <div class="mb-6 flex items-center justify-between">
         <h2 class="text-2xl font-bold text-gray-900">Edit Product</h2>
-        <button @click="closeEditModal" class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 hover:bg-gray-200">
+        <button
+          @click="closeEditModal"
+          class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 hover:bg-gray-200"
+        >
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -487,21 +550,35 @@ const closeEditModal = () => {
       <div class="space-y-5">
         <div>
           <label class="font-semibold text-gray-700">Product Name</label>
-          <input v-model="editForm.name" class="mt-2 w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500" />
+          <input
+            v-model="editForm.name"
+            class="mt-2 w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
+          />
         </div>
 
         <div>
           <label class="font-semibold text-gray-700">Category</label>
-          <select v-model="editForm.category_id" class="mt-2 w-full rounded-xl border border-gray-200 px-4 py-3">
-            <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.name }}</option>
+          <select
+            v-model="editForm.category_id"
+            class="mt-2 w-full rounded-xl border border-gray-200 px-4 py-3"
+          >
+            <option v-for="cat in categories" :key="cat.id" :value="cat.id">
+              {{ cat.name }}
+            </option>
           </select>
         </div>
 
         <div>
           <label class="font-semibold text-gray-700">Product Image</label>
           <div class="mt-3 flex items-center gap-5">
-            <div class="flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-gray-100">
-              <img v-if="imagePreview" :src="imagePreview" class="h-full w-full object-cover" />
+            <div
+              class="flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-gray-100"
+            >
+              <img
+                v-if="imagePreview"
+                :src="imagePreview"
+                class="h-full w-full object-cover"
+              />
               <i v-else class="fa-regular fa-image text-3xl text-gray-400"></i>
             </div>
             <div class="flex-1">
@@ -512,7 +589,9 @@ const closeEditModal = () => {
                 @change="onImageChange"
                 class="block w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-blue-600 file:px-4 file:py-2 file:text-white hover:file:bg-blue-700"
               />
-              <p class="mt-2 text-xs text-gray-500">JPG, PNG or WEBP — leave blank to keep the current image</p>
+              <p class="mt-2 text-xs text-gray-500">
+                JPG, PNG or WEBP — leave blank to keep the current image
+              </p>
             </div>
           </div>
         </div>
@@ -520,12 +599,20 @@ const closeEditModal = () => {
         <div class="grid grid-cols-2 gap-4">
           <div>
             <label class="font-semibold">Price</label>
-            <input type="number" step="0.01" v-model="editForm.price" class="mt-2 w-full rounded-xl border border-gray-200 px-4 py-3" />
+            <input
+              type="number"
+              step="0.01"
+              v-model="editForm.price"
+              class="mt-2 w-full rounded-xl border border-gray-200 px-4 py-3"
+            />
           </div>
 
           <div>
             <label class="font-semibold">Status</label>
-            <select v-model="editForm.status" class="mt-2 w-full rounded-xl border border-gray-200 px-4 py-3">
+            <select
+              v-model="editForm.status"
+              class="mt-2 w-full rounded-xl border border-gray-200 px-4 py-3"
+            >
               <option :value="true">Active</option>
               <option :value="false">Inactive</option>
             </select>
@@ -533,15 +620,23 @@ const closeEditModal = () => {
         </div>
 
         <p class="text-xs text-gray-400">
-          Stock, SKU, and incoming quantities are managed from the Inventory page, not here.
+          Stock, SKU, and incoming quantities are managed from the Inventory
+          page, not here.
         </p>
       </div>
 
       <div class="mt-8 flex justify-end gap-3">
-        <button @click="closeEditModal" class="rounded-xl bg-gray-100 px-6 py-3 font-semibold hover:bg-gray-200">
+        <button
+          @click="closeEditModal"
+          class="rounded-xl bg-gray-100 px-6 py-3 font-semibold hover:bg-gray-200"
+        >
           Cancel
         </button>
-        <button @click="updateProduct" :disabled="saving" class="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-60">
+        <button
+          @click="updateProduct"
+          :disabled="saving"
+          class="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+        >
           {{ saving ? 'Saving...' : 'Save Changes' }}
         </button>
       </div>
@@ -549,22 +644,40 @@ const closeEditModal = () => {
   </div>
 
   <!-- Single Delete Confirmation -->
-  <div v-if="showDeleteConfirm" class="fixed inset-0 bg-black/20 flex items-center justify-center z-50">
+  <div
+    v-if="showDeleteConfirm"
+    class="fixed inset-0 bg-black/20 flex items-center justify-center z-50"
+  >
     <div class="bg-white w-96 rounded-3xl p-6 text-center">
-      <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-red-100">
+      <div
+        class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-red-100"
+      >
         <i class="fa-solid fa-triangle-exclamation text-2xl text-red-600"></i>
       </div>
       <h2 class="text-xl font-bold text-slate-900">Delete Product?</h2>
       <p class="mt-2 text-slate-500">
         Are you sure you want to delete
-        <span class="font-semibold text-slate-700">{{ productToDelete?.name }}</span>?
-        This action cannot be undone.
+        <span class="font-semibold text-slate-700">{{
+          productToDelete?.name
+        }}</span
+        >? This action cannot be undone.
       </p>
       <div class="mt-6 flex gap-3">
-        <button @click="showDeleteConfirm = false; productToDelete = null" :disabled="deleting" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 rounded-xl font-semibold transition disabled:opacity-60">
+        <button
+          @click="
+            showDeleteConfirm = false;
+            productToDelete = null;
+          "
+          :disabled="deleting"
+          class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 rounded-xl font-semibold transition disabled:opacity-60"
+        >
           Cancel
         </button>
-        <button @click="confirmDeleteProduct" :disabled="deleting" class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-semibold transition disabled:opacity-60">
+        <button
+          @click="confirmDeleteProduct"
+          :disabled="deleting"
+          class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-semibold transition disabled:opacity-60"
+        >
           {{ deleting ? 'Deleting...' : 'Delete' }}
         </button>
       </div>
@@ -572,18 +685,33 @@ const closeEditModal = () => {
   </div>
 
   <!-- Bulk Delete Confirmation -->
-  <div v-if="showBulkDeleteConfirm" class="fixed inset-0 bg-black/20 flex items-center justify-center z-50">
+  <div
+    v-if="showBulkDeleteConfirm"
+    class="fixed inset-0 bg-black/20 flex items-center justify-center z-50"
+  >
     <div class="bg-white w-96 rounded-3xl p-6 text-center">
-      <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-red-100">
+      <div
+        class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-red-100"
+      >
         <i class="fa-solid fa-triangle-exclamation text-2xl text-red-600"></i>
       </div>
-      <h2 class="text-xl font-bold text-slate-900">Delete {{ selectedProducts.length }} Products?</h2>
+      <h2 class="text-xl font-bold text-slate-900">
+        Delete {{ selectedProducts.length }} Products?
+      </h2>
       <p class="mt-2 text-slate-500">This action cannot be undone.</p>
       <div class="mt-6 flex gap-3">
-        <button @click="showBulkDeleteConfirm = false" :disabled="bulkDeleting" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 rounded-xl font-semibold transition disabled:opacity-60">
+        <button
+          @click="showBulkDeleteConfirm = false"
+          :disabled="bulkDeleting"
+          class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 rounded-xl font-semibold transition disabled:opacity-60"
+        >
           Cancel
         </button>
-        <button @click="confirmBulkDelete" :disabled="bulkDeleting" class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-semibold transition disabled:opacity-60">
+        <button
+          @click="confirmBulkDelete"
+          :disabled="bulkDeleting"
+          class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-semibold transition disabled:opacity-60"
+        >
           {{ bulkDeleting ? 'Deleting...' : 'Delete All' }}
         </button>
       </div>
