@@ -7,8 +7,8 @@ import api from './api';
 //   PUT    /categories/{id}   (auth:sanctum + role:admin)
 //   DELETE /categories/{id}   (auth:sanctum + role:admin)
 export default {
-  getAll() {
-    return api.get('/categories');
+  getAll(params = {}) {
+    return api.get('/categories', { params });
   },
 
   getById(id) {

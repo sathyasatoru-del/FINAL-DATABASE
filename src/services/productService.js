@@ -16,9 +16,9 @@ export const productService = {
     return api.get(`/products/${productId}`)
   },
 
-  getCategories() {
-    return api.get('/categories')
-  },
+  getCategories(params = {}) {
+  return api.get('/categories', { params })
+},
 
   // payload fields per ProductController@store validation:
   // category_id, name, price, status ('active'|'inactive'), image (File|null),

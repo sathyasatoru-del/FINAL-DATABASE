@@ -27,11 +27,12 @@ const product = reactive({
 });
 
 const imagePreview = ref('');
+ 
 
 async function fetchCategories() {
   loadingCategories.value = true;
   try {
-    const { data } = await productService.getCategories();
+    const { data } = await productService.getCategories({ active_only: 1 });
     categories.value = data.data ?? data;
   } catch (err) {
     error.value = 'Failed to load categories';

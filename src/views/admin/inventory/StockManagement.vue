@@ -85,6 +85,9 @@ const pageStats = computed(() => {
 
 /* ============================================================
    Edit Modal
+   NOTE: status is no longer editable here — it's derived from the
+   linked product's status (set via the Product edit form) and kept
+   in sync automatically by the backend.
 ============================================================ */
 
 const showEditModal = ref(false);
@@ -96,7 +99,6 @@ const editForm = ref({
   stock: 0,
   incoming: 0,
   min_threshold: 0,
-  status: true,
 });
 
 function openEdit(item) {
@@ -106,7 +108,6 @@ function openEdit(item) {
     stock: item.stock,
     incoming: item.incoming,
     min_threshold: item.min_threshold,
-    status: item.status === 'active',
   };
   showEditModal.value = true;
 }
@@ -136,7 +137,6 @@ async function saveInventory() {
       stock: editForm.value.stock,
       incoming: editForm.value.incoming,
       min_threshold: editForm.value.min_threshold,
-      status: editForm.value.status ? 'active' : 'inactive',
     });
 
     const updated = data.data ?? data;
@@ -460,19 +460,10 @@ async function restock(item) {
               <p v-if="editErrors.min_threshold" class="mt-1 text-sm text-red-500">{{ editErrors.min_threshold }}</p>
             </div>
 
-            <div class="flex justify-between items-center">
-              <span class="font-semibold">Status</span>
-              <button
-                @click="editForm.status = !editForm.status"
-                class="w-14 h-7 rounded-full relative transition"
-                :class="editForm.status ? 'bg-blue-600' : 'bg-gray-300'"
-              >
-                <span
-                  class="absolute top-1 w-5 h-5 bg-white rounded-full transition-all"
-                  :class="editForm.status ? 'left-8' : 'left-1'"
-                ></span>
-              </button>
-            </div>
+            <p class="text-xs text-gray-400">
+              Status is set automatically from the product's Active/Inactive
+              setting and can't be changed here.
+            </p>
           </div>
 
           <div class="flex gap-3 mt-6">

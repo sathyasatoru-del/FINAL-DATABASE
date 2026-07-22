@@ -82,7 +82,7 @@ export const useProductStore = defineStore('product', {
 
     async fetchCategories() {
       try {
-        const { data } = await productService.getCategories()
+        const { data } = await productService.getCategories({ active_only: 1 })
         this.categories = data.data ?? data
       } catch (err) {
         // non-fatal

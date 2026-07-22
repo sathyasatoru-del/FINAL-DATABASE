@@ -34,7 +34,7 @@ const categoryFilter = ref(''); // '' | category id
 
 const sortKey = ref(''); // '' | 'name' | 'category' | 'price' | 'stock' | 'status'
 const sortOrder = ref('asc'); // 'asc' | 'desc'
-
+ 
 function toggleSort(key) {
   if (sortKey.value === key) {
     // clicking the same header again flips direction, a third click clears it
@@ -57,7 +57,7 @@ function sortIcon(key) {
 
 async function fetchCategories() {
   try {
-    const { data } = await productService.getCategories();
+    const { data } = await productService.getCategories({ active_only: 1 });
     categories.value = data.data ?? data;
   } catch (err) {
     // non-fatal — category filter just won't populate
