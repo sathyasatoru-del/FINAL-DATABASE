@@ -30,7 +30,7 @@ async function fetchOrders() {
   error.value = null;
   try {
     const { data } = await orderService.getOrders({
-      per_page: 10,
+      per_page: 15,
       page: currentPage.value,
     });
     const paginator = data.data ?? data;

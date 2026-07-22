@@ -8,7 +8,7 @@
         <div>
           <div class="flex items-center gap-2.5">
             <div
-              class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center shrink-0"
+              class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shrink-0"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -36,7 +36,7 @@
         </div>
 
         <button
-          class="group inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium px-5 py-2.5 rounded-xl shadow-sm shadow-indigo-600/20 transition-all hover:shadow-md hover:shadow-indigo-600/25 hover:-translate-y-0.5"
+          class="group inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-medium px-5 py-2.5 rounded-xl shadow-sm shadow-blue-600/20 transition-all hover:shadow-md hover:shadow-blue-600/25 hover:-translate-y-0.5"
           @click="openAddModal"
         >
           <svg
@@ -63,7 +63,7 @@
           class="relative overflow-hidden bg-white rounded-2xl border p-5 text-left transition-all hover:shadow-md hover:shadow-slate-200/60"
           :class="
             statusFilter === stat.filterValue
-              ? 'border-indigo-300 ring-2 ring-indigo-100'
+              ? 'border-blue-300 ring-2 ring-blue-100'
               : 'border-[#E4E7EE]'
           "
           @click="
@@ -124,7 +124,7 @@
           </svg>
           <input
             v-model="searchQuery"
-            class="w-full bg-white border border-[#E4E7EE] rounded-xl pl-10 pr-9 py-2.5 text-[15px] placeholder:text-[#9CA3AF] outline-none transition-colors focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
+            class="w-full bg-white border border-[#E4E7EE] rounded-xl pl-10 pr-9 py-2.5 text-[15px] placeholder:text-[#9CA3AF] outline-none transition-colors focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
             placeholder="Search banners..."
           />
           <button
@@ -150,7 +150,7 @@
         <div class="relative sm:w-48">
           <select
             v-model="statusFilter"
-            class="w-full appearance-none bg-white border border-[#E4E7EE] rounded-xl pl-4 pr-9 py-2.5 text-[15px] outline-none transition-colors focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 cursor-pointer"
+            class="w-full appearance-none bg-white border border-[#E4E7EE] rounded-xl pl-4 pr-9 py-2.5 text-[15px] outline-none transition-colors focus:border-blue-400 focus:ring-4 focus:ring-blue-100 cursor-pointer"
           >
             <option>All statuses</option>
             <option>Live</option>
@@ -198,8 +198,8 @@
         class="group relative border-2 border-dashed rounded-2xl p-12 text-center bg-white transition-colors"
         :class="
           isDragging
-            ? 'border-indigo-400 bg-indigo-50/50'
-            : 'border-[#D9DCE5] hover:border-indigo-300 hover:bg-indigo-50/30'
+            ? 'border-blue-400 bg-blue-50/50'
+            : 'border-[#D9DCE5] hover:border-blue-300 hover:bg-blue-50/30'
         "
         @dragover.prevent="isDragging = true"
         @dragleave.prevent="isDragging = false"
@@ -207,7 +207,7 @@
       >
         <template v-if="!uploadedPreview">
           <div
-            class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4 transition-transform group-hover:scale-105"
+            class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-4 transition-transform group-hover:scale-105"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -229,7 +229,7 @@
           </p>
 
           <button
-            class="mt-6 border border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white font-medium px-5 py-2.5 rounded-xl transition-colors"
+            class="mt-6 border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-medium px-5 py-2.5 rounded-xl transition-colors"
             @click="fileInput.click()"
           >
             Browse Image
@@ -273,7 +273,7 @@
               Replace
             </button>
             <button
-              class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2 rounded-xl transition-colors"
+              class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2 rounded-xl transition-colors"
               @click="useUploadedImage"
             >
               Use as new banner

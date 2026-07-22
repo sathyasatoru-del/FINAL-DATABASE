@@ -434,12 +434,12 @@ const closeEditModal = () => {
   <!-- Category Filter -->
   <div class="relative">
     <i
-      class="fas fa-layer-group absolute left-4 top-1/2 -translate-y-1/2 text-indigo-500"
+      class="fas fa-layer-group absolute left-4 top-1/2 -translate-y-1/2 text-blue-500"
     ></i>
 
     <select
       v-model="categoryFilter"
-      class="w-60 appearance-none rounded-2xl border border-gray-200 bg-white py-3 pl-11 pr-10 text-sm font-semibold text-gray-700 shadow-sm transition-all duration-200 hover:border-indigo-500 hover:shadow-lg focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-100"
+      class="w-60 appearance-none rounded-2xl border border-gray-200 bg-white py-3 pl-11 pr-10 text-sm font-semibold text-gray-700 shadow-sm transition-all duration-200 hover:border-blue-500 hover:shadow-lg focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100"
     >
       <option value="">All Categories</option>
 
